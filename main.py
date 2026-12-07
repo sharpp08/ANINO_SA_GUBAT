@@ -591,7 +591,11 @@ class Game:
             self._fire()
 
     def _fire(self):
-        p  = self.player
+        p = self.player
+        # Jumpscare stun disables player actions; reject firing at the gameplay
+        # entry point as well as movement so input events cannot bypass the stun.
+        if not p.alive or p.stunned:
+            return
         wi = p.fire_weapon()
         if wi:
             if wi['type'] == 'bolo':
