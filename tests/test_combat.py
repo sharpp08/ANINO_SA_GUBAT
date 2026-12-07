@@ -437,5 +437,19 @@ class CombatRegressionTests(unittest.TestCase):
 
 
 
+    def test_stunned_player_cannot_fire_or_consume_ammunition(self):
+        game = Game.__new__(Game)
+        game.player = Player()
+        game.player.current_weapon = 2
+        game.player.revolver_mag = 6
+        game.player.stunned = True
+        game.player.stun_timer = 1.0
+
+        game._fire()
+
+        self.assertEqual(game.player.revolver_mag, 6)
+        self.assertEqual(game.player.weapon_cooldown, 0)
+
+
 if __name__ == "__main__":
     unittest.main()
