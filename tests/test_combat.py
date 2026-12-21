@@ -278,6 +278,23 @@ class CombatRegressionTests(unittest.TestCase):
         self.assertEqual(player.ammo_revolver, 1)
         self.assertFalse(player.reloading)
 
+    def test_stunned_or_dead_player_cannot_start_reload(self):
+        player = Player()
+        player.current_weapon = 1
+        player.shotgun_mag = 0
+        player.ammo_shotgun = 4
+
+        player.stunned = True
+        self.assertFalse(player.start_reload())
+        self.assertFalse(player.reloading)
+        self.assertEqual(player.ammo_shotgun, 4)
+
+        player.stunned = False
+        player.alive = False
+        self.assertFalse(player.start_reload())
+        self.assertFalse(player.reloading)
+        self.assertEqual(player.ammo_shotgun, 4)
+
     def test_reload_does_not_start_with_full_magazine_or_empty_reserve(self):
         player = Player()
         player.current_weapon = 1
