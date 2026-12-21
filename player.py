@@ -329,6 +329,9 @@ class Player:
 
     def start_reload(self):
         """Start reloading the current firearm."""
+        # A stunned or defeated player cannot begin a new combat action.
+        if not self.alive or self.stunned:
+            return False
         if self.reloading:
             return False
         if self.current_weapon == 1:
